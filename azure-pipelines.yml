@@ -1,0 +1,14 @@
+pool: Selfhosted-Nov
+
+trigger: none
+
+stages: 
+- stage: buildstage
+  jobs:
+  - job: Buildjob
+    steps:
+    - task: Npm@1
+      inputs:
+        command: 'install'
+        workingDir: '$(Build.SourcesDirectory)'
+    
