@@ -11,4 +11,14 @@ stages:
       inputs:
         command: 'install'
         workingDir: '$(Build.SourcesDirectory)'
+    - task: Npm@1
+      inputs:
+        command: 'custom'
+        workingDir: '$(Build.SourcesDirectory)'
+        customCommand: 'run build'
+    - task: PublishBuildArtifacts@1
+      inputs:
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)/dist'
+        ArtifactName: 'nextopsfrontend'
+        publishLocation: 'Container'
     
