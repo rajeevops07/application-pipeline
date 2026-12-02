@@ -4,21 +4,39 @@ trigger: none
 
 stages: 
 - stage: buildstage
+  displayName: build stage
   jobs:
   - job: Buildjob
+    displayName: build job
     steps:
     - task: Npm@1
+      displayName: npm install
       inputs:
         command: 'install'
         workingDir: '$(Build.SourcesDirectory)'
     - task: Npm@1
+      displayName: npm run build
       inputs:
         command: 'custom'
         workingDir: '$(Build.SourcesDirectory)'
         customCommand: 'run build'
     - task: PublishBuildArtifacts@1
+      displayName: Publish build artifacts
       inputs:
         PathtoPublish: '$(Build.SourcesDirectory)/dist'
         ArtifactName: 'nextopsfrontend'
         publishLocation: 'Container'
     
+- stage: Deploystage
+  displayName: deploy stage
+  jobs:
+  - job: Deployjob
+    displayName: deploy job
+    steps:
+    - task: DownloadBuildArtifacts@1
+      displayName: Download build artifact to a folder
+      inputs:
+       buildType: 'current'
+       downloadType: 'single'
+       artifactName: 'nextopsfrontend'
+       downloadPath: '$(System.ArtifactsDirectory)'
