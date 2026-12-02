@@ -43,7 +43,7 @@ stages:
     - task: CopyFilesOverSSH@0
       inputs:
         sshEndpoint: 'nextopsvmSC'
-        sourceFolder: '$(System.ArtifactsDirectory)'
+        sourceFolder: '$(System.ArtifactsDirectory)/nextopsfronend'
         contents: '**'
         targetFolder: '/var/www/html'
         readyTimeout: '20000'
