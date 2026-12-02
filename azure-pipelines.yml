@@ -40,3 +40,4 @@ stages:
        downloadType: 'single'
        artifactName: 'nextopsfrontend'
        downloadPath: '$(System.ArtifactsDirectory)'
+      
