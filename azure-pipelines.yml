@@ -18,7 +18,7 @@ stages:
         customCommand: 'run build'
     - task: PublishBuildArtifacts@1
       inputs:
-        PathtoPublish: '$(Build.ArtifactStagingDirectory)/dist'
+        PathtoPublish: '$(Build.SourcesDirectory)/dist'
         ArtifactName: 'nextopsfrontend'
         publishLocation: 'Container'
     
