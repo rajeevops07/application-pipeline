@@ -1,10 +1,26 @@
 pool: Selfhosted-Nov
 
-trigger: none
+# trigger: none
+# parameters:
+# - name: buildstage
+#   displayName: buildstage?
+#   values:
+#   - 
+#   type: boolean
+
+# - name: Deploystage
+#   displayName: deploystage?
+#   values:
+#   - yes
+#   - no
+#   type: boolean
+   
+
 
 stages: 
 - stage: buildstage
   displayName: build stage
+  # condition: ${{ parameters.buildstage }}
   jobs:
   - job: Buildjob
     displayName: build job
@@ -29,6 +45,7 @@ stages:
     
 - stage: Deploystage
   displayName: deploy stage
+  # condition: ${{ parameters.Deploystage }}
   jobs:
   - job: Deployjob
     displayName: deploy job
@@ -43,7 +60,7 @@ stages:
     - task: CopyFilesOverSSH@0
       inputs:
         sshEndpoint: 'nextopsvmSC'
-        sourceFolder: '$(System.ArtifactsDirectory)/nextopsfronend'
+        sourceFolder: '$(System.ArtifactsDirectory)/nextopsfrontend'
         contents: '**'
         targetFolder: '/var/www/html'
         readyTimeout: '20000'
