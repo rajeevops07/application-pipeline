@@ -9,10 +9,10 @@ parameters:
 
 - name: Deploystage
   displayName: deploystage chalaye?
-  default: no
+  default: 'no'
   values:
-  - yes
-  - no
+  - 'yes'
+  - 'no'
   type: string
    
 stages: 
@@ -44,7 +44,7 @@ stages:
 - stage: Deploystage
   dependsOn: []
   displayName: deploy stage
-  condition: eq('${{ parameters.Deploystage }}' , 'yes')
+  condition: eq( '${{ parameters.Deploystage }}' , 'yes' )
   jobs:
   - job: Deployjob
     displayName: deploy job
@@ -52,7 +52,7 @@ stages:
     - task: DownloadBuildArtifacts@1
       displayName: Download build artifact to a folder
       inputs:
-       buildType: 'specific'     #buildType-'current' ko badal kar 'specific' kar diya, jo automatically isi pipeline ke latest successful build se nextopsfrontend artifact utha lega! 
+       buildType: 'current'     #buildType-'current' ko badal kar 'specific' kar diya, jo automatically isi pipeline ke latest successful build se nextopsfrontend artifact utha lega! 
        downloadType: 'single'
        artifactName: 'nextopsfrontend'
        downloadPath: '$(System.ArtifactsDirectory)'
