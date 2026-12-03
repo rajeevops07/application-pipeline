@@ -42,7 +42,7 @@ stages:
         publishLocation: 'Container'
     
 - stage: Deploystage
-  dependsOn: []
+  # dependsOn: []
   displayName: deploy stage
   condition: eq( '${{ parameters.Deploystage }}' , 'yes' )
   jobs:
