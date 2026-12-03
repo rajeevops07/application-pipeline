@@ -1,26 +1,24 @@
 pool: Selfhosted-Nov
 
-# trigger: none
-# parameters:
-# - name: buildstage
-#   displayName: buildstage?
-#   values:
-#   - 
-#   type: boolean
+trigger: none
+parameters:
+- name: buildstage
+  displayName: buildstage chalaye?
+  type: boolean
+  default: false
 
-# - name: Deploystage
-#   displayName: deploystage?
-#   values:
-#   - yes
-#   - no
-#   type: boolean
+- name: Deploystage
+  displayName: deploystage chalaye?
+  default: no
+  values:
+  - yes
+  - no
+  type: string
    
-
-
 stages: 
 - stage: buildstage
   displayName: build stage
-  # condition: ${{ parameters.buildstage }}
+  condition: ${{ parameters.buildstage }}
   jobs:
   - job: Buildjob
     displayName: build job
@@ -44,8 +42,9 @@ stages:
         publishLocation: 'Container'
     
 - stage: Deploystage
+  dependsOn: []
   displayName: deploy stage
-  # condition: ${{ parameters.Deploystage }}
+  condition: eq('${{ parameters.Deploystage }}' , 'yes')
   jobs:
   - job: Deployjob
     displayName: deploy job
@@ -53,7 +52,7 @@ stages:
     - task: DownloadBuildArtifacts@1
       displayName: Download build artifact to a folder
       inputs:
-       buildType: 'current'
+       buildType: 'specific'     #buildType-'current' ko badal kar 'specific' kar diya, jo automatically isi pipeline ke latest successful build se nextopsfrontend artifact utha lega! 
        downloadType: 'single'
        artifactName: 'nextopsfrontend'
        downloadPath: '$(System.ArtifactsDirectory)'
